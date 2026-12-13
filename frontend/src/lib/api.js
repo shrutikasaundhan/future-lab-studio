@@ -31,7 +31,10 @@ export function setStoredUser(user) {
   }
 }
 
-const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+const API_BASE = (
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? 'https://future-lab-studio.onrender.com' : '')
+).replace(/\/+$/, '');
 
 async function apiRequest(path, options = {}) {
   const token = getStoredToken();
