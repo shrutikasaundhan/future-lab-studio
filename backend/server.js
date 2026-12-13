@@ -11,8 +11,31 @@ import releaseRoutes from './routes/releaseRoutes.js';
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
 
-app.use(cors());
+const ALLOWED_ORIGINS = [
+  'https://futurelabstudio.netlify.app',
+  'http://localhost:5173',
+  'http://localhost:5174',
+  ...(process.env.FRONTEND_URL
+    ? process.env.FRONTEND_URL.split(',').map((u) => u.trim()).filter(Boolean)
+    : []),
+];
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || ALLOWED_ORIGINS.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
+    credentials: true,
+  })
+);
 app.use(express.json());
+
+app.get('/', (_req, res) => {
+  res.json({ ok: true, service: 'future-lab-studio-api' });
+});
 
 app.get('/api/health', async (_req, res) => {
   try {
