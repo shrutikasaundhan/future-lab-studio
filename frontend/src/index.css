@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --fls-pink: #ee1f71;
+    --fls-pink-light: #ff3b88;
+    --fls-pink-dark: #b90e55;
+    --fls-blush: #fdf2f6;
+    --fls-blush-card: #fcf1f6;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+}
+
+.font-script {
+  font-family: 'Caveat', cursive;
+}
+
+.fls-gradient-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #ff2e83 0%, #dc1260 100%);
+  box-shadow: 0 8px 24px -4px rgba(238, 31, 113, 0.45);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.fls-gradient-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.35) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+
+.fls-gradient-btn:hover::after {
+  left: 140%;
+}
+
+.fls-gradient-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -4px rgba(238, 31, 113, 0.65);
+  filter: brightness(1.06);
+}
+
+.fls-pink-card-gradient {
+  background: linear-gradient(135deg, #ff257d 0%, #c40e57 60%, #7d0636 100%);
+}
+
+.fls-icon-squircle {
+  background: linear-gradient(145deg, #ffdbe9 0%, #f9c2d8 100%);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 6px 14px -4px rgba(238, 31, 113, 0.18);
+}
+
+.fls-soft-card {
+  background: #fdf2f7;
+  border: 1px solid #f7e1eb;
+}
+
+/* --- Keyframe Animations --- */
+@keyframes flsFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flsFloatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes flsFloatTiltA {
+  0%, 100% {
+    transform: rotate(-2deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(-1deg) translateY(-6px);
+  }
+}
+
+@keyframes flsFloatTiltB {
+  0%, 100% {
+    transform: rotate(2deg) translateY(16px);
+  }
+  50% {
+    transform: rotate(3.5deg) translateY(9px);
+  }
+}
+
+@keyframes flsBgPan {
+  0%, 100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1%, -1%, 0);
+  }
+}
+
+@keyframes flsArrowNudge {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateX(5px);
+    opacity: 1;
+  }
+}
+
+@keyframes flsEqualizerBar {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes flsDrawStroke {
+  from {
+    stroke-dashoffset: 600;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes flsPulseGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes flsParticleFloat {
+  0% {
+    transform: translate3d(0, 20px, 0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(18px, -110px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes flsWaveSlide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes flsTextShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes flsLineReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px) skewY(1.5deg);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) skewY(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes flsPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flsDropdownPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fls-page-enter {
+  animation: flsPageEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fls-dropdown {
+  animation: flsDropdownPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fls-fade-up {
+  animation: flsFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fls-line {
+  animation: flsLineReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fls-text-shimmer {
+  background-size: 200% 200%;
+  animation: flsTextShimmer 4s ease infinite;
+}
+
+.animate-fls-particle {
+  animation: flsParticleFloat 7s ease-in-out infinite;
+}
+
+.animate-fls-wave {
+  animation: flsWaveSlide 14s linear infinite;
+}
+
+.animate-fls-float {
+  animation: flsFloatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-fls-tilt-a {
+  animation: flsFloatTiltA 6s ease-in-out infinite;
+}
+
+.animate-fls-tilt-b {
+  animation: flsFloatTiltB 6.8s ease-in-out infinite;
+}
+
+.animate-fls-bg-pan {
+  animation: flsBgPan 18s ease-in-out infinite;
+}
+
+.animate-fls-arrow {
+  animation: flsArrowNudge 1.8s ease-in-out infinite;
+}
+
+.animate-fls-pulse-glow {
+  animation: flsPulseGlow 5s ease-in-out infinite;
+}
+
+.animate-fls-draw {
+  stroke-dasharray: 600;
+  animation: flsDrawStroke 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: flsEqualizerBar 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fls-fade-up,
+  .animate-fls-page-enter,
+  .animate-fls-dropdown,
+  .animate-fls-line,
+  .animate-fls-text-shimmer,
+  .animate-fls-particle,
+  .animate-fls-wave,
+  .animate-fls-float,
+  .animate-fls-tilt-a,
+  .animate-fls-tilt-b,
+  .animate-fls-bg-pan,
+  .animate-fls-arrow,
+  .animate-fls-pulse-glow,
+  .animate-fls-draw,
+  .eq-bar {
+    animation: none !important;
+  }
+}
