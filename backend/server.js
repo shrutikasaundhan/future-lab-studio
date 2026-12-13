@@ -12,6 +12,8 @@ const app = express();
 const PORT = Number(process.env.PORT) || 5000;
 
 const ALLOWED_ORIGINS = [
+  'https://www.futurelabstudio.com',
+  'https://futurelabstudio.com',
   'https://futurelabstudio.netlify.app',
   'http://localhost:5173',
   'http://localhost:5174',
